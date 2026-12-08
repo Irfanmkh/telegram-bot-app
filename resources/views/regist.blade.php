@@ -1,179 +1,164 @@
 @extends('layouts.app')
 
 @section('content')
-    <!-- Form Registrasi -->
-    <section id="register"
-        class="relative overflow-hidden bg-[#0A0E17] border-t border-slate-800/50 py-20 px-4 sm:px-6 lg:px-8">
+    @php
+        $isPromoActive = \App\Models\Setting::isPromoAllAccessActive();
+        $allClassNames = $packages->pluck('name')->implode(', ');
+        $promoTitle = \App\Models\Setting::get(
+            'promo_title',
+            'Promo Bulan Ini: Beli 1 Kelas Gratis Akses Semua Kelas!',
+        );
+    @endphp
 
-        <!-- Ambient Background Glow -->
-        <div
-            class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[32rem] bg-brand-500/15 rounded-full blur-[180px]">
-        </div>
+    <section id="register" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
 
-        <div
-            class="relative z-10 max-w-6xl mx-auto flex flex-col lg:flex-row items-center lg:items-start justify-between gap-12 lg:gap-16">
-
-            <!-- Kolom Kiri: Heading & Informasi Brand -->
-            <div class="text-center lg:text-left lg:mt-10 max-w-lg">
-
-                @php
-                    $isPromoActive = \App\Models\Setting::isPromoAllAccessActive();
-                    $allClassNames = $packages->pluck('name')->implode(', ');
-                    $promoTitle = \App\Models\Setting::get(
-                        'promo_title',
-                        'Promo Bulan Ini: Beli 1 Kelas Gratis Akses Semua Kelas!',
-                    );
-                @endphp
-
-
-                <h2
-                    class="font-bold text-3xl sm:text-4xl lg:text-5xl leading-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent mt-5">
+            <!-- Kolom Kiri: Judul & Info Promo -->
+            <div class="lg:col-span-5 lg:pt-2">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-700 mb-3">
+                    Pendaftaran Kelas
+                </p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian tracking-tight leading-tight">
                     Formulir Pendaftaran
-                </h2>
-
-                <p class="text-sm sm:text-base leading-relaxed text-slate-400 max-w-md mt-4 mx-auto lg:mx-0">
+                </h1>
+                <p class="text-sm sm:text-base text-obsidian/70 mt-3 leading-relaxed">
                     Isi data dirimu di bawah ini untuk memulai langkah belajar di Ayo Fasih!
                 </p>
 
                 @if ($isPromoActive)
-                    <div class="mt-6 p-4 rounded-xl  text-left backdrop-blur-sm">
-                        <div class="flex items-start gap-3">
-                            <span class="text-lg leading-none mt-0.5 shrink-0">🎁</span>
-                            <div class="space-y-1">
-
-                                <p class="text-sm font-semibold text-amber-200 leading-snug">
-                                    {{ $promoTitle }}
-                                </p>
-                                <p class="text-xs text-slate-300 leading-relaxed">
-                                    Cukup daftar dan bayar <span class="text-white font-medium">1 paket kelas</span> apa
-                                    saja, Anda otomatis mendapatkan akses ke seluruh channel materi (<span
-                                        class="text-white font-medium">{{ $allClassNames }}</span>).
-                                </p>
-                            </div>
-                        </div>
+                    <div class="mt-7 border-l-2 border-champagne-600 pl-4 py-1 space-y-1.5">
+                        <p class="text-xs font-bold uppercase tracking-wider text-champagne-700">
+                            Info Promo Aktif
+                        </p>
+                        <p class="font-serif text-base font-semibold text-obsidian leading-snug">
+                            {{ $promoTitle }}
+                        </p>
+                        <p class="text-xs text-obsidian/70 leading-relaxed">
+                            Cukup daftar dan bayar <span class="font-semibold text-obsidian">1 paket kelas</span> apa
+                            saja, Anda otomatis mendapatkan akses ke seluruh channel materi (<span
+                                class="font-medium text-violetPrimary-800">{{ $allClassNames }}</span>).
+                        </p>
                     </div>
                 @endif
             </div>
 
-            <!-- Kolom Kanan: Card Form Translucent -->
-            <div
-                class="w-full max-w-xl mx-auto lg:mx-0 bg-slate-900/60 backdrop-blur-md border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-                <form action="{{ route('checkout.process') }}" method="POST" class="space-y-5">
-                    @csrf
+            <!-- Kolom Kanan: Form -->
+            <div class="lg:col-span-7">
+                <div class="glass-card rounded-2xl border border-violetPrimary-200/80 p-6 sm:p-8 shadow-glass">
+                    <form action="{{ route('checkout.process') }}" method="POST" class="space-y-5">
+                        @csrf
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <!-- Nama Lengkap -->
-                        <div class="space-y-2">
-                            <label class="block text-sm font-medium text-slate-300">Nama Lengkap</label>
-                            <input type="text" name="name" required
-                                class="w-full bg-slate-950/80 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition text-sm"
-                                placeholder="Budi Pratama">
-                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Nama Lengkap -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80">
+                                    Nama Lengkap
+                                </label>
+                                <input type="text" name="name" value="{{ old('name') }}" required
+                                    class="w-full bg-alabaster/90 border border-violetPrimary-200 rounded-xl px-4 py-3 text-obsidian placeholder-obsidian/40 focus:outline-none focus:border-violetPrimary-600 focus:ring-1 focus:ring-violetPrimary-600 transition text-sm"
+                                    placeholder="Budi Pratama">
+                            </div>
 
-                        <!-- No WhatsApp/Telegram -->
-                        <div class="space-y-2">
-                            <label class="block text-sm font-medium text-slate-300">Nomor Telegram</label>
-                            <input type="number" name="phone" required
-                                class="w-full bg-slate-950/80 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition text-sm"
-                                placeholder="081234567890">
-                        </div>
-                    </div>
-
-                    <!-- Email -->
-                    <div class="space-y-2">
-                        <label class="block text-sm font-medium text-slate-300">Alamat Email</label>
-                        <input type="email" name="email" required
-                            class="w-full bg-slate-950/80 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition text-sm"
-                            placeholder="budi@email.com">
-                    </div>
-
-                    <!-- Dropdown Pilih Paket (Custom UI) -->
-                    @php
-                        $isPromoActive = \App\Models\Setting::isPromoAllAccessActive();
-                        $allClassNames = $packages->pluck('name')->implode(', ');
-                        $promoTitle = \App\Models\Setting::get(
-                            'promo_title',
-                            'Promo Bulan Ini: Beli 1 Kelas Gratis Akses Semua Kelas!',
-                        );
-                    @endphp
-
-                    <div class="space-y-2 relative" id="package-dropdown-wrapper">
-                        <label class="block text-sm font-medium text-slate-300">Pilih Paket Pembelajaran</label>
-
-                        {{-- Select asli disembunyikan agar validasi HTML5 required & submit form tetap normal --}}
-                        <select name="package_id" id="real-package-select" required class="sr-only" tabindex="-1">
-                            <option value="" disabled selected>-- Pilih Paket Pembelajaran --</option>
-                            @foreach ($packages as $package)
-                                <option value="{{ $package->id }}">{{ $package->name }}</option>
-                            @endforeach
-                        </select>
-
-                        {{-- Tombol Trigger Dropdown --}}
-                        <button type="button" id="package-dropdown-btn"
-                            class="w-full bg-slate-950/80 border border-slate-700 rounded-lg px-4 py-3 text-left text-white focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition text-sm flex items-center justify-between gap-2">
-                            <span id="package-dropdown-label" class="text-slate-400 truncate">-- Pilih Paket Pembelajaran
-                                --</span>
-                            <svg id="package-dropdown-arrow"
-                                class="h-4 w-4 text-slate-400 shrink-0 transition-transform duration-200" fill="none"
-                                stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-
-                        {{-- Panel Menu Saat Dropdown Dibuka --}}
-                        <div id="package-dropdown-menu"
-                            class="hidden absolute z-50 left-0 right-0 mt-1 bg-slate-900 border border-slate-700 rounded-lg shadow-2xl overflow-hidden">
-
-                            {{-- Banner Info Promo di Bagian Atas Dropdown --}}
-                            @if ($isPromoActive)
-                                <div
-                                    class="bg-gradient-to-r from-amber-500/20 via-amber-500/15 to-yellow-500/10 border-b border-amber-500/30 px-4 py-3">
-                                    <div class="flex items-start gap-2.5">
-                                        <span class="text-base leading-none mt-0.5">🎁</span>
-                                        <div class="text-xs leading-relaxed">
-                                            <p class="font-semibold text-amber-300">{{ $promoTitle }}</p>
-                                            <p class="text-slate-300 mt-0.5">
-                                                Cukup pilih 1 kelas di bawah, otomatis dapat akses ke semua channel:
-                                                <span class="text-white font-medium">{{ $allClassNames }}</span>.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endif
-
-                            {{-- Daftar Pilihan Paket --}}
-                            <div class="max-h-60 overflow-y-auto divide-y divide-slate-800">
-                                @foreach ($packages as $package)
-                                    <button type="button" data-value="{{ $package->id }}"
-                                        data-label="{{ $package->name }} - Rp {{ number_format($package->price, 0, ',', '.') }}"
-                                        class="package-option w-full text-left px-4 py-3 hover:bg-slate-800/90 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                                        <span class="text-sm font-medium text-white">{{ $package->name }}</span>
-                                        <div class="text-xs sm:text-right">
-                                            <span class="font-semibold text-emerald-400">Rp
-                                                {{ number_format($package->price, 0, ',', '.') }}</span>
-                                            @if ($package->original_price > $package->price)
-                                                <span class="text-slate-400 line-through ml-1.5">Rp
-                                                    {{ number_format($package->original_price, 0, ',', '.') }}</span>
-                                            @endif
-                                        </div>
-                                    </button>
-                                @endforeach
+                            <!-- Nomor Telegram -->
+                            <div class="space-y-1.5">
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80">
+                                    Nomor Telegram
+                                </label>
+                                <input type="number" name="phone" value="{{ old('phone') }}" required
+                                    class="w-full bg-alabaster/90 border border-violetPrimary-200 rounded-xl px-4 py-3 text-obsidian placeholder-obsidian/40 focus:outline-none focus:border-violetPrimary-600 focus:ring-1 focus:ring-violetPrimary-600 transition text-sm"
+                                    placeholder="081234567890">
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Footer Form: Keterangan & Tombol Submit Sejajar -->
-                    <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p class="text-xs text-slate-400 leading-relaxed sm:max-w-[260px]">
-                            Setelah klik tombol di samping, Anda akan mendapatkan rincian pembayaran unik dan diarahkan ke
-                            <span class="text-slate-200">Bot Telegram</span> untuk verifikasi otomatis.
-                        </p>
-                        <button type="submit"
-                            class="w-full sm:w-auto shrink-0 bg-white text-slate-900 hover:bg-slate-200 font-semibold px-8 py-3.5 rounded-full transition-colors text-sm cursor-pointer">
-                            Lanjut ke Pembayaran
-                        </button>
-                    </div>
-                </form>
+                        <!-- Email -->
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80">
+                                Alamat Email
+                            </label>
+                            <input type="email" name="email" value="{{ old('email') }}" required
+                                class="w-full bg-alabaster/90 border border-violetPrimary-200 rounded-xl px-4 py-3 text-obsidian placeholder-obsidian/40 focus:outline-none focus:border-violetPrimary-600 focus:ring-1 focus:ring-violetPrimary-600 transition text-sm"
+                                placeholder="budi@email.com">
+                        </div>
+
+                        <!-- Dropdown Pilih Paket (Dinamis dari $packages) -->
+                        <div class="space-y-1.5 relative" id="package-dropdown-wrapper">
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-obsidian/80">
+                                Pilih Paket Pembelajaran
+                            </label>
+
+                            <select name="package_id" id="real-package-select" required class="sr-only" tabindex="-1">
+                                <option value="" disabled selected>-- Pilih Paket Pembelajaran --</option>
+                                @foreach ($packages as $package)
+                                    <option value="{{ $package->id }}"
+                                        {{ old('package_id') == $package->id ? 'selected' : '' }}>
+                                        {{ $package->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+
+                            <button type="button" id="package-dropdown-btn"
+                                class="w-full bg-alabaster/90 border border-violetPrimary-200 rounded-xl px-4 py-3 text-left text-obsidian focus:outline-none focus:border-violetPrimary-600 focus:ring-1 focus:ring-violetPrimary-600 transition text-sm flex items-center justify-between gap-2 cursor-pointer">
+                                <span id="package-dropdown-label" class="text-obsidian/50 truncate">
+                                    -- Pilih Paket Pembelajaran --
+                                </span>
+                                <svg id="package-dropdown-arrow"
+                                    class="h-4 w-4 text-obsidian/60 shrink-0 transition-transform duration-200"
+                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+
+                            <div id="package-dropdown-menu"
+                                class="hidden absolute z-50 left-0 right-0 mt-1.5 bg-alabaster border border-violetPrimary-200 rounded-xl shadow-editorial overflow-hidden">
+
+                                @if ($isPromoActive)
+                                    <div class="bg-champagne-100/80 border-b border-champagne-500/25 px-4 py-3">
+                                        <p class="text-xs font-semibold text-champagne-700">{{ $promoTitle }}</p>
+                                        <p class="text-[11px] text-obsidian/75 mt-0.5 leading-relaxed">
+                                            Cukup pilih 1 kelas di bawah, otomatis dapat akses ke semua channel:
+                                            <span class="font-semibold text-obsidian">{{ $allClassNames }}</span>.
+                                        </p>
+                                    </div>
+                                @endif
+
+                                <div class="max-h-60 overflow-y-auto divide-y divide-violetPrimary-200/50">
+                                    @foreach ($packages as $package)
+                                        <button type="button" data-value="{{ $package->id }}"
+                                            data-label="{{ $package->name }} - Rp {{ number_format($package->price, 0, ',', '.') }}"
+                                            class="package-option w-full text-left px-4 py-3 hover:bg-violetPrimary-50 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 cursor-pointer">
+                                            <span class="text-sm font-medium text-obsidian">{{ $package->name }}</span>
+                                            <div class="text-xs sm:text-right">
+                                                <span class="font-semibold text-violetPrimary-800">
+                                                    Rp {{ number_format($package->price, 0, ',', '.') }}
+                                                </span>
+                                                @if ($package->original_price > $package->price)
+                                                    <span class="text-obsidian/45 line-through ml-1.5">
+                                                        Rp {{ number_format($package->original_price, 0, ',', '.') }}
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        </button>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Form -->
+                        <div
+                            class="pt-4 border-t border-violetPrimary-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <p class="text-xs text-obsidian/65 leading-relaxed sm:max-w-[270px]">
+                                Setelah klik tombol di samping, Anda akan mendapatkan rincian pembayaran unik dan diarahkan
+                                ke
+                                <span class="font-semibold text-obsidian">Bot Telegram</span> untuk verifikasi otomatis.
+                            </p>
+                            <button type="submit"
+                                class="btn btn-primary rounded-full px-7 font-semibold shadow-glass shrink-0 cursor-pointer">
+                                Lanjut ke Pembayaran
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
 
         </div>
@@ -189,6 +174,24 @@
             const realSelect = document.getElementById('real-package-select');
             const options = document.querySelectorAll('.package-option');
 
+            const syncSelectedOption = (val) => {
+                if (!val) return;
+                const matched = Array.from(options).find(opt => opt.getAttribute('data-value') === String(val));
+                if (!matched) return;
+
+                realSelect.value = matched.getAttribute('data-value');
+                label.textContent = matched.getAttribute('data-label');
+                label.classList.remove('text-obsidian/50');
+                label.classList.add('text-obsidian', 'font-medium');
+
+                options.forEach(opt => opt.classList.remove('bg-violetPrimary-100/70'));
+                matched.classList.add('bg-violetPrimary-100/70');
+            };
+
+            if (realSelect.value) {
+                syncSelectedOption(realSelect.value);
+            }
+
             btn.addEventListener('click', function() {
                 const isHidden = menu.classList.contains('hidden');
                 menu.classList.toggle('hidden', !isHidden);
@@ -197,23 +200,12 @@
 
             options.forEach(option => {
                 option.addEventListener('click', function() {
-                    const val = this.getAttribute('data-value');
-                    const text = this.getAttribute('data-label');
-
-                    realSelect.value = val;
-                    label.textContent = text;
-                    label.classList.remove('text-slate-400');
-                    label.classList.add('text-white');
-
-                    options.forEach(opt => opt.classList.remove('bg-slate-800'));
-                    this.classList.add('bg-slate-800');
-
+                    syncSelectedOption(this.getAttribute('data-value'));
                     menu.classList.add('hidden');
                     arrow.classList.remove('rotate-180');
                 });
             });
 
-            // Tutup dropdown jika klik di luar area
             document.addEventListener('click', function(e) {
                 if (!wrapper.contains(e.target)) {
                     menu.classList.add('hidden');

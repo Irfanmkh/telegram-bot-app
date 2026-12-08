@@ -12,34 +12,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
     <!-- Tailwind CSS CDN (Idealnya gunakan Vite di Laravel: @vite('resources/css/app.css') ) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            950: '#0B0F19',
-                            /* Warna background gelap solid, bukan ungu mencolok */
-                        }
-                    }
-                }
-            }
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <style>
+        /* Subtle Architectural Paper Grid */
+        .paper-grid {
+            background-image:
+                linear-gradient(to right, rgba(109, 40, 217, 0.055) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(109, 40, 217, 0.055) 1px, transparent 1px);
+            background-size: 32px 32px;
         }
-    </script>
+    </style>
+
 </head>
 
 <body
-    class="bg-brand-950 text-slate-300 font-sans antialiased selection:bg-brand-500 selection:text-white flex flex-col min-h-screen">
+    class="paper-grid bg-alabaster border-b border-violetPrimary-200/50 text-obsidian font-sans antialiased selection:bg-violetPrimary-500 selection:text-white flex flex-col min-h-screen">
 
     @include('components.navbar')
 

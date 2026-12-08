@@ -1,119 +1,96 @@
 @extends('layouts.app')
 
 @section('content')
-    <!-- HEADER: Minimalist Title -->
-    <section class="pt-24 pb-12 bg-[#0A0E17]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-                Visi & Misi Kami
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-24">
+        <!-- Header -->
+        <header class="border-b border-violetPrimary-200/70 pb-10 mb-14">
+
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-violetPrimary-700 tracking-tight">
+                Visi &amp; Misi Kami
             </h1>
-            {{-- <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                Tujuan besar yang memandu setiap langkah kami dalam merevolusi cara belajar bahasa Inggris.
-            </p> --}}
-        </div>
-    </section>
+        </header>
 
-    <!-- SECTION VISI: Hero Statement Focus -->
-    <section class="py-20 relative overflow-hidden bg-[#0A0E17]">
-        <!-- Subtle radial glow background -->
-        <div
-            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-900/10 via-transparent to-transparent">
-        </div>
-
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div
-                class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-500/10 text-brand-400 text-xs font-bold tracking-widest uppercase mb-10">
+        <!-- Visi -->
+        <section aria-labelledby="visi-heading" class="mb-20">
+            <span id="visi-heading"
+                class="inline-block text-xl font-bold font-serif uppercase tracking-[0.2em] text-violetPrimary-700 mb-4">
                 Visi
-            </div>
+            </span>
+            <blockquote class="border-l-2 border-violetPrimary-600 pl-6 sm:pl-8 py-1">
+                <p
+                    class="font-serif text-2xl sm:text-3xl lg:text-[2.15rem] font-medium text-obsidian leading-[1.38] tracking-tight">
+                    Menjadi platform pendidikan bahasa Inggris modern terdepan yang menciptakan lingkungan belajar inklusif,
+                    meruntuhkan rasa takut salah, serta mencetak
+                    <span class="text-violetPrimary-700 font-semibold">generasi pembicara yang percaya diri, luwes, dan
+                        berwawasan global.</span>
+                </p>
+            </blockquote>
+        </section>
 
-            <!-- Large, bold, and elegant typography -->
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.3] tracking-tight">
-                Menjadi platform pendidikan bahasa Inggris modern terdepan yang menciptakan lingkungan belajar inklusif,
-                meruntuhkan rasa takut salah, serta mencetak <span class="text-brand-400">generasi pembicara yang percaya
-                    diri, luwes, dan berwawasan global.</span>
-            </h2>
-        </div>
-    </section>
+        <!-- Misi -->
+        <section aria-labelledby="misi-heading" class="border-t border-violetPrimary-200/70 pt-14">
+            <span id="misi-heading"
+                class="inline-block text-xl font-bold font-serif  uppercase tracking-[0.2em] text-violetPrimary-700 mb-8">
+                Misi
+            </span>
 
-    <!-- SECTION MISI: Modern Grid / Bento Box Style -->
-    <section class="py-24 bg-brand-950 border-t border-slate-800/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <div
-                    class="inline-flex items-center gap-2 px-4 py-1.5 bg-brand-500/10 text-brand-400 text-xs font-bold tracking-widest uppercase mb-10">
-                    Misi
+            <div class="divide-y divide-violetPrimary-200/60 border-y border-violetPrimary-200/60">
+                <!-- Misi 01 -->
+                <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-8 items-baseline">
+                    <div class="sm:col-span-4 flex items-baseline gap-3">
+                        <span class="font-serif text-sm font-semibold text-champagne-700">01</span>
+                        <h2 class="font-serif text-xl font-bold text-obsidian">
+                            Fear-Free Learning
+                        </h2>
+                    </div>
+                    <p class="sm:col-span-8 text-obsidian/75 text-base leading-relaxed">
+                        Membangun ruang belajar yang suportif di mana pembelajar bebas mengekspresikan diri tanpa takut
+                        dihakimi atas kesalahan tata bahasa maupun pelafalan.
+                    </p>
+                </div>
+
+                <!-- Misi 02 -->
+                <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-8 items-baseline">
+                    <div class="sm:col-span-4 flex items-baseline gap-3">
+                        <span class="font-serif text-sm font-semibold text-champagne-700">02</span>
+                        <h2 class="font-serif text-xl font-bold text-obsidian">
+                            Practical &amp; Real-World
+                        </h2>
+                    </div>
+                    <p class="sm:col-span-8 text-obsidian/75 text-base leading-relaxed">
+                        Menyajikan kurikulum yang relevan dengan tren komunikasi global dan percakapan sehari-hari,
+                        bukan sekadar teori buku teks yang kaku.
+                    </p>
+                </div>
+
+                <!-- Misi 03 -->
+                <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-8 items-baseline">
+                    <div class="sm:col-span-4 flex items-baseline gap-3">
+                        <span class="font-serif text-sm font-semibold text-champagne-700">03</span>
+                        <h2 class="font-serif text-xl font-bold text-obsidian">
+                            International Standard
+                        </h2>
+                    </div>
+                    <p class="sm:col-span-8 text-obsidian/75 text-base leading-relaxed">
+                        Menghubungkan pembelajar lokal dengan teknik pelafalan (pronunciation) berstandar internasional
+                        secara mudah dan menyenangkan.
+                    </p>
+                </div>
+
+                <!-- Misi 04 -->
+                <div class="py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-8 items-baseline">
+                    <div class="sm:col-span-4 flex items-baseline gap-3">
+                        <span class="font-serif text-sm font-semibold text-champagne-700">04</span>
+                        <h2 class="font-serif text-xl font-bold text-obsidian">
+                            Community-Driven Growth
+                        </h2>
+                    </div>
+                    <p class="sm:col-span-8 text-obsidian/75 text-base leading-relaxed">
+                        Mengembangkan komunitas digital interaktif berbasis micro-learning dan gamifikasi untuk
+                        mendukung konsistensi dalam belajar.
+                    </p>
                 </div>
             </div>
-
-            <!-- 2x2 Elegant Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-
-                <!-- Card Misi 01 -->
-                <div
-                    class="relative bg-slate-900 border border-slate-800 rounded-3xl p-8 lg:p-12 hover:border-brand-500/40 transition-colors duration-300 overflow-hidden group shadow-md">
-                    <!-- Giant Watermark Number -->
-                    <div
-                        class="absolute -right-6 -bottom-8 text-[160px] leading-none font-black text-slate-800/30 group-hover:text-brand-500/5 transition-colors duration-500 pointer-events-none select-none">
-                        01
-                    </div>
-                    <div class="relative z-10">
-                        <h4 class="text-xl sm:text-2xl font-bold text-white mb-4">Fear-Free Learning</h4>
-                        <p class="text-slate-400 text-base leading-relaxed">
-                            Membangun ruang belajar yang suportif di mana pembelajar bebas mengekspresikan diri tanpa takut
-                            dihakimi atas kesalahan tata bahasa maupun pelafalan.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Card Misi 02 -->
-                <div
-                    class="relative bg-slate-900 border border-slate-800 rounded-3xl p-8 lg:p-12 hover:border-brand-500/40 transition-colors duration-300 overflow-hidden group shadow-md">
-                    <div
-                        class="absolute -right-6 -bottom-8 text-[160px] leading-none font-black text-slate-800/30 group-hover:text-brand-500/5 transition-colors duration-500 pointer-events-none select-none">
-                        02
-                    </div>
-                    <div class="relative z-10">
-                        <h4 class="text-xl sm:text-2xl font-bold text-white mb-4">Practical & Real-World</h4>
-                        <p class="text-slate-400 text-base leading-relaxed">
-                            Menyajikan kurikulum yang relevan dengan tren komunikasi global dan percakapan sehari-hari,
-                            bukan sekadar teori buku teks yang kaku.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Card Misi 03 -->
-                <div
-                    class="relative bg-slate-900 border border-slate-800 rounded-3xl p-8 lg:p-12 hover:border-brand-500/40 transition-colors duration-300 overflow-hidden group shadow-md">
-                    <div
-                        class="absolute -right-6 -bottom-8 text-[160px] leading-none font-black text-slate-800/30 group-hover:text-brand-500/5 transition-colors duration-500 pointer-events-none select-none">
-                        03
-                    </div>
-                    <div class="relative z-10">
-                        <h4 class="text-xl sm:text-2xl font-bold text-white mb-4">International Standard</h4>
-                        <p class="text-slate-400 text-base leading-relaxed">
-                            Menghubungkan pembelajar lokal dengan teknik pelafalan (pronunciation) berstandar internasional
-                            secara mudah dan menyenangkan.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Card Misi 04 -->
-                <div
-                    class="relative bg-slate-900 border border-slate-800 rounded-3xl p-8 lg:p-12 hover:border-brand-500/40 transition-colors duration-300 overflow-hidden group shadow-md">
-                    <div
-                        class="absolute -right-6 -bottom-8 text-[160px] leading-none font-black text-slate-800/30 group-hover:text-brand-500/5 transition-colors duration-500 pointer-events-none select-none">
-                        04
-                    </div>
-                    <div class="relative z-10">
-                        <h4 class="text-xl sm:text-2xl font-bold text-white mb-4">Community-Driven Growth</h4>
-                        <p class="text-slate-400 text-base leading-relaxed">
-                            Mengembangkan komunitas digital interaktif berbasis micro-learning dan gamifikasi untuk
-                            mendukung konsistensi dalam belajar.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
 @endsection

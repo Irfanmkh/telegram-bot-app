@@ -2,14 +2,28 @@
 
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\TelegramWebhookController;
+use App\Models\Mentor;
+use App\Models\Package;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('landing');
+
+    $mentors = Mentor::latest()->get();
+
+    return view('landing', compact('mentors'));
 });
 Route::get('/about-us', function () {
     return view('about-us');
 });
+
+Route::get('/class', function () {
+    $packages = Package::where('is_active', true)
+        ->latest()
+        ->get();
+
+    return view('kelas', compact('packages'));
+});
+
 
 
 Route::get('/visi-misi', function () {

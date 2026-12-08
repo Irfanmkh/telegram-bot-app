@@ -1,10 +1,178 @@
 @import 'tailwindcss';
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+    name: "ayofasih-editorial";
+    default: true;
+    color-scheme: light;
+
+    /* Base & Surface (Alabaster & Obsidian) */
+    --color-base-100: #FAF9F6;
+    --color-base-200: #F4F2EC;
+    --color-base-300: #E8E4DA;
+    --color-base-content: #18181B;
+
+    /* Primary (Violet) */
+    --color-primary: #7C3AED;
+    --color-primary-content: #FFFFFF;
+
+    /* Secondary (Deep Violet / Editorial Contrast) */
+    --color-secondary: #5B21B6;
+    --color-secondary-content: #FFFFFF;
+
+    /* Accent (Champagne / Amber) */
+    --color-accent: #D97706;
+    --color-accent-content: #FFFFFF;
+
+    /* Neutral */
+    --color-neutral: #18181B;
+    --color-neutral-content: #FAF9F6;
+
+    /* Status */
+    --color-info: #0284C7;
+    --color-info-content: #FFFFFF;
+    --color-success: #16A34A;
+    --color-success-content: #FFFFFF;
+    --color-warning: #F59E0B;
+    --color-warning-content: #18181B;
+    --color-error: #DC2626;
+    --color-error-content: #FFFFFF;
+
+    /* Radius & Border */
+    --radius-selector: 0.75rem;
+    --radius-field: 0.75rem;
+    --radius-box: 1.25rem;
+    --border: 1px;
+}
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Font Family */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-serif: 'Fraunces', Georgia, serif;
+
+    /* Custom Colors (tetap support class seperti bg-alabaster, text-violetPrimary-600, bg-champagne-100, dll.) */
+    --color-alabaster: #FAF9F6;
+    --color-obsidian: #18181B;
+
+    --color-violetPrimary-50: #F5F3FF;
+    --color-violetPrimary-100: #EDE9FE;
+    --color-violetPrimary-200: #DDD6FE;
+    --color-violetPrimary-500: #8B5CF6;
+    --color-violetPrimary-600: #7C3AED;
+    --color-violetPrimary-700: #6D28D9;
+    --color-violetPrimary-800: #5B21B6;
+    --color-violetPrimary-900: #4C1D95;
+
+    --color-champagne-50: #FFFBEB;
+    --color-champagne-100: #FEF3C7;
+    --color-champagne-500: #F59E0B;
+    --color-champagne-600: #D97706;
+    --color-champagne-700: #B45309;
+
+    /* Custom Box Shadows (support shadow-glass & shadow-editorial) */
+    --shadow-glass: 0 10px 40px -10px rgba(91, 33, 182, 0.12), 0 2px 10px -2px rgba(24, 24, 27, 0.04);
+    --shadow-editorial: 0 24px 60px -15px rgba(76, 29, 149, 0.14);
 }
 
+/* Custom Editorial & Glassmorphism Refinements */
+@layer base {
+    body {
+        background-color: #FAF9F6;
+        color: #18181B;
+        overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #FAF9F6;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #DDD6FE;
+        border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #8B5CF6;
+    }
+}
+
+/* Frosted Glass Surfaces */
+.glass-nav {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(109, 40, 217, 0.14);
+    box-shadow: 0 12px 32px -8px rgba(91, 33, 182, 0.1), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(109, 40, 217, 0.12);
+}
+
+.glass-telegram-header {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(109, 40, 217, 0.1);
+}
+
+/* Ambient Mesh & Grain */
+.ambient-mesh {
+    background-image:
+        radial-gradient(at 15% 15%, rgba(124, 58, 237, 0.14) 0px, transparent 52%),
+        radial-gradient(at 85% 20%, rgba(217, 119, 6, 0.09) 0px, transparent 48%),
+        radial-gradient(at 70% 75%, rgba(91, 33, 182, 0.10) 0px, transparent 55%);
+}
+
+.bg-grain {
+    background-image: radial-gradient(rgba(91, 33, 182, 0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+}
+
+/* Voice Note Waveform Bars Animation */
+@keyframes wavePulse {
+
+    0%,
+    100% {
+        transform: scaleY(0.35);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.wave-bar {
+    transform-origin: center;
+    transition: background-color 0.2s ease;
+}
+
+.playing .wave-bar {
+    animation: wavePulse 0.85s ease-in-out infinite;
+}
+
+.playing .wave-bar:nth-child(2n) {
+    animation-delay: 0.15s;
+}
+
+.playing .wave-bar:nth-child(3n) {
+    animation-delay: 0.3s;
+}
+
+.playing .wave-bar:nth-child(4n) {
+    animation-delay: 0.45s;
+}
+
+.playing .wave-bar:nth-child(5n) {
+    animation-delay: 0.6s;
+}

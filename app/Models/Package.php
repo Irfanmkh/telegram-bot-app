@@ -11,6 +11,7 @@ class Package extends Model
 
     protected $fillable = [
         'name',
+        'description',
         'original_price',
         'price',
         'telegram_group_id',

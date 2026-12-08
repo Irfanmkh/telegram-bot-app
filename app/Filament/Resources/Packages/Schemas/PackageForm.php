@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Packages\Schemas;
 
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
@@ -13,6 +14,8 @@ class PackageForm
         return $schema
             ->components([
                 TextInput::make('name')
+                    ->required(),
+                RichEditor::make('description')
                     ->required(),
                 TextInput::make('original_price')
                     ->required()
